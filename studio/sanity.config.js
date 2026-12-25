@@ -10,7 +10,6 @@ export default defineConfig({
   title: 'AutoLine – administracija',
   projectId,
   dataset,
-  basePath: '/studio',
   plugins: [
     structureTool({
       structure: (S) =>
