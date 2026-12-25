@@ -53,6 +53,7 @@ select,input[type=number]{width:100%;min-height:44px;padding:0 12px;border-radiu
 input[type=range]{width:100%;accent-color:#D91F26}
 .row{display:flex;justify-content:space-between;gap:12px;padding:8px 0;font-size:14px;color:#D4D8DE}
 .rata{font:700 32px 'Space Grotesk',sans-serif;color:#FF4D55}
+.sim{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;padding:0 0 48px}.sim a{display:block;background:#15171C;border:1px solid #1E2127;border-radius:20px;overflow:hidden;text-decoration:none}.sim a:hover{border-color:#3A3F48}.sim img{width:100%;aspect-ratio:16/10;object-fit:cover;display:block}.sim .b{padding:14px 16px}.sim .t{font:600 18px 'Space Grotesk',sans-serif}.sim .m{color:#9BA1AC;font-size:13px;margin:4px 0 10px}.sim .p{font:700 20px 'Space Grotesk',sans-serif}@media (max-width:1000px){.sim{grid-template-columns:minmax(0,1fr)}}
 .state{padding:120px 0;text-align:center;color:#B4BAC4}
 footer{border-top:1px solid #1E2127;padding:28px 0;color:#9BA1AC;font-size:13px}
 .soc-fab{position:fixed;right:16px;bottom:20px;display:flex;flex-direction:column;gap:10px;z-index:30}
@@ -154,6 +155,17 @@ footer{border-top:1px solid #1E2127;padding:28px 0;color:#9BA1AC;font-size:13px}
     }
     ['uc', 'n', 'k'].forEach(function (id) { document.getElementById(id).addEventListener('input', calc); });
     calc();
+    window.autolineVozila().then(function (list) {
+      var others = (list || []).filter(function (o) { return o._id !== v._id; });
+      others.sort(function (a, b) { var sa = (a.karoserija === v.karoserija ? 0 : 1), sb = (b.karoserija === v.karoserija ? 0 : 1); return sa - sb || Math.abs((a.cena || 0) - (v.cena || 0)) - Math.abs((b.cena || 0) - (v.cena || 0)); });
+      others = others.slice(0, 3);
+      if (!others.length) return;
+      var x = '<h2 style="margin-top:8px">Slična vozila</h2><div class="sim">';
+      others.forEach(function (o) {
+        x += '<a href="vozilo.html?v=' + encodeURIComponent(o.slug) + '"><img src="' + esc(window.autolineImg((o.slike || [])[0], 700)) + '" alt="' + esc(o.marka + ' ' + o.model) + '" loading="lazy"><div class="b"><div class="t">' + esc(o.marka + ' ' + o.model) + '</div><div class="m">' + esc([o.godiste, o.kilometraza != null ? fmt(o.kilometraza) + ' km' : '', o.gorivo].filter(Boolean).join(' · ')) + '</div><div class="p">' + fmt(o.cena) + ' €</div></div></a>';
+      });
+      var d = document.createElement('section'); d.innerHTML = x + '</div>'; app.appendChild(d);
+    });
   });
 })();
 </script>

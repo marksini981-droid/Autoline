@@ -45,7 +45,7 @@
   window.autolineVozila = function () {
     if (!cfg.projectId) return Promise.resolve([]);
     return fetchJSON(url('*[_type == "vozilo" && prodato != true && defined(slug.current)] | order(_createdAt desc) ' + FIELDS), 3500).then(function (list) {
-      window.AUTOLINE_CMS = (list || []).map(toCard);
+      window.AUTOLINE_CMS = (list || []).map(toCard).reverse();
       return list || [];
     });
   };
