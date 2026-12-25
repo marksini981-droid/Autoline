@@ -1,0 +1,10 @@
+{
+  "installCommand": "cd studio && npm ci",
+  "buildCommand": "node build.mjs",
+  "outputDirectory": "dist",
+  "cleanUrls": false,
+  "rewrites": [
+    { "source": "/studio", "destination": "/studio/index.html" },
+    { "source": "/studio/:path((?!static/).*)", "destination": "/studio/index.html" }
+  ]
+}
