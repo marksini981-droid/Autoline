@@ -18,10 +18,10 @@ export default defineConfig({
           .items([
             S.listItem()
               .title('Vozila u ponudi')
-              .child(S.documentList().title('Vozila u ponudi').filter('_type == "vozilo" && prodato != true').defaultOrdering([{field: '_createdAt', direction: 'desc'}])),
+              .child(S.documentList().title('Vozila u ponudi').schemaType('vozilo').filter('_type == "vozilo" && prodato != true').initialValueTemplates([S.initialValueTemplateItem('vozilo')]).defaultOrdering([{field: '_createdAt', direction: 'desc'}])),
             S.listItem()
               .title('Prodata vozila')
-              .child(S.documentList().title('Prodata vozila').filter('_type == "vozilo" && prodato == true')),
+              .child(S.documentList().title('Prodata vozila').schemaType('vozilo').filter('_type == "vozilo" && prodato == true')),
             S.divider(),
             S.documentTypeListItem('vozilo').title('Sva vozila'),
           ]),
